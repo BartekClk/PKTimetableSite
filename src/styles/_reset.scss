@@ -1,0 +1,48 @@
+/* SCSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  font-family: 'Inter';
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul, ol {
+  list-style: none;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: none;
+  outline: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.dNone{
+  display: none !important;
+}
+
+.o0{
+  opacity: 0 !important;
+}

@@ -1,0 +1,159 @@
+@use '../_colors.scss' as *;
+@use '../variables/_timetable.scss' as *;
+@use "sass:map";
+
+.timetable__card{
+        &__box{
+            height: $height-base;
+            padding: 5px;
+        }
+        width: 100%;
+        border-radius: 10px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0px 0px 5px rgba($color: #000000, $alpha: 0.5);
+
+        &__content{
+            border-color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            &__title{
+                color: $white;
+            }
+
+            &__subtitle{
+                color: $timetable-subtitle;
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+
+                &__hall{
+                    width: fit-content;
+                    overflow: unset;
+                    text-overflow: unset;
+                }
+                
+                &__type{
+                    width: fit-content;
+                    overflow: hidden;
+                    text-overflow: clip;
+                }
+            }
+        }
+
+        &__details{
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+            border-radius: inherit;
+            position: absolute;
+            top: 0;
+            left: -100%;
+            z-index: 2;
+
+            &__border{
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 2;
+                width: 100%;
+                height: 100%;
+                box-shadow: inset 10px 10px 20px rgba(255,255,255,0.2), inset -10px -10px 2cqw rgba(255,255,255,0.2);
+                border-radius: 10px;
+            }
+            &__bg{
+                z-index: 3;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.18);
+            }
+            &__bgfiller{
+                position: relative;
+                left: -100%;
+                background-color: #000000;
+                z-index: 2;
+                width: 100%;
+                height: 100%;
+            }
+            &__content{
+                padding: 5px;
+                z-index: 4;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.25);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+
+                &__icon{
+                    height: 15px;
+                }
+
+                &__detail{
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    font-size: 15px;
+                    line-height: 1;
+                    color: $white;
+
+                    &__spacer{
+                        height: 10px;
+                        display: block;
+                    }
+                    a, div{
+                        width: fit-content;
+                        display: flex;
+                    }
+                    a{
+                        color:$timetable-click;
+                    }
+                    a:hover{
+                        color: $white;
+                        transform: translateY(-3px);
+                    }
+                }
+            }
+        }
+
+        &__content{
+            border-radius: inherit;
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+        }
+        
+        @each $name, $properties in $card-variants {
+            &--#{$name} {
+                background: map.get($properties, "background");
+                color: map.get($properties, "color");
+                border-color: map.get($properties, "border-color"); 
+            }
+        }
+
+        &:hover {
+            cursor: default;
+            transform: scale(1.05);
+        }
+        &:hover &__details{
+            transition-duration: 700ms;
+            left: 0;
+        }
+        &:hover &__content{
+            transition-timing-function: unset;
+            transition-duration: 0ms;
+        }
+    }

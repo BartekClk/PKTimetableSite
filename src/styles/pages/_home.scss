@@ -1,0 +1,14 @@
+@use '../_colors.scss' as *;
+@use '../variables/_timetable.scss' as *;
+@use "sass:map";
+
+// Header
+@use '../layout/_header.scss';
+
+// Timetable
+@use '../layout/_timetable.scss';
+
+*{
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+}

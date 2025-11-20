@@ -1,0 +1,50 @@
+@use '../_colors.scss' as *;
+@use '../variables/_timetable.scss' as *;
+@use "sass:map";
+
+// Timetable Card
+@use "../components/_timetableCard.scss";
+
+.timetable{
+    width: 100%;
+    padding: 20px;
+    &__table{
+        width: inherit;
+        table-layout:fixed;
+
+        & thead{
+            border-bottom: 1px solid $timetable-border;
+        }
+
+        & tr{
+            border-bottom: 1px solid $timetable-border;
+        }
+
+        & th{
+            padding: 5px 0 5px 0;
+            text-align: center;
+        }
+
+        & th:first-child{
+            table-layout: auto;
+            width: 5em !important;
+        }
+
+        & tbody{
+            & tr{
+                height: 100px;
+                & >td{
+
+                    &:first-child{
+                        & div{
+                            width: 100%;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
