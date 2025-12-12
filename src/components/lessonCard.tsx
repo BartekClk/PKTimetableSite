@@ -17,6 +17,7 @@ interface cardProps{
 }
 
 const TimetableCard: React.FC<cardProps> = ({nHour, empty, displayDetails, data}, ) => {
+  displayDetails;
   if(!empty){
     // data?.
     // displayDetails
@@ -33,7 +34,7 @@ const TimetableCard: React.FC<cardProps> = ({nHour, empty, displayDetails, data}
                 <div className="timetable__card__content__subtitle__type">{data?.lessonType} {data?.lessonGroup}</div>
               </div>
             </div>
-            <div className={"timetable__card__details "}>
+            <div className={"timetable__card__details"}>
               <div className="timetable__card__details__border"></div>
               <div className="timetable__card__details__bg"></div>
               <div className="timetable__card__details__content">

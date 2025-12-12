@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSliders, faBook, faClock, faLocationDot, faUser} from '@fortawesome/free-solid-svg-icons';
+import { faSliders} from '@fortawesome/free-solid-svg-icons';
 import TimetableRow from './components/timetableRow';
 
 import {lessonGenerator, type Lesson} from './types/lesson.ts'
@@ -10,8 +10,11 @@ function App() {
   const [timetableData, setTimetableData] = useState([])
   const [vMap, setVMap] = useState<(Lesson)[][]>([]);
   
-  const [groups, setGroups] = useState({
-    // "field" = ""
+  const [settings, setSettings] = useState({
+    field:"11k1",
+    week:"auto",
+    lab:1,
+    klab:1
   })
 
   const [colors, setColors] = useState([])
@@ -20,7 +23,7 @@ function App() {
     const loadData = async()=>{
       try{
         const baseUrl = "http://planzajecpk.app/api2/";
-        const timetable = "timetable/1?lab=1&klab=1&week=auto"
+        const timetable = `timetable/${settings["field"]}?week=${settings["week"]}&lab=${settings["lab"]}&klab=${settings["klab"]}`
         const [hoursRes, timetableRes, colors] = await Promise.all([
           fetch(`${baseUrl}hours`),
           fetch(`${baseUrl}${timetable}&merge=true`),
@@ -45,7 +48,7 @@ function App() {
       }
     }
     loadData();
-  },[])
+  },[settings])
 
   useEffect(() => {
       let tab: (Lesson)[][] = []; 
@@ -101,33 +104,40 @@ function App() {
             <div className="header__menu__info__divider"></div>
             <div className="header__menu__info__subtitle">week -&nbsp;<p>a</p></div>
           </div>
-          <div className="header__menu__settings">
+          <div className="header__menu__settings" onClick={()=>{setSettings(prev =>({
+            ...prev,
+            field:"11k2"
+          }));}}>
             <FontAwesomeIcon className='header__menu__settings__icon' icon={faSliders}/>
           </div>
         </div>
       </div>
-      <div className="timetable">
-        <table className='timetable__table'>
-          <thead>
-            <tr>
-              <th>Godzina</th>
-              <th>Poniedziałek</th>
-              <th>Wtorek</th>
-              <th>Środa</th>
-              <th>Czwartek</th>
-              <th>Piątek</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              vMap.map((row, index)=>{
-                return <TimetableRow key={index} hour={hours[index]} nRow={index} lessons={row}></TimetableRow>
-              })
-            }
-          </tbody>
-        </table>
+      <div className="siteBody">
+        <div className="timetable">
+          <table className='timetable__table'>
+            <thead>
+              <tr>
+                <th>Godzina</th>
+                <th>Poniedziałek</th>
+                <th>Wtorek</th>
+                <th>Środa</th>
+                <th>Czwartek</th>
+                <th>Piątek</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                vMap.map((row, index)=>{
+                  return <TimetableRow key={index} hour={hours[index]} nRow={index} lessons={row}></TimetableRow>
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+        <div className='modal settings'>
+          <div className="modal__body"></div>
+        </div>
       </div>
-      <div className='modal settings'>a</div>
     </>
   )
 }

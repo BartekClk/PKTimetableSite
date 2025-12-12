@@ -8,7 +8,14 @@
 // Timetable
 @use '../layout/_timetable.scss';
 
+// Modal
+@use '../layout/_modal.scss';
+
 *{
     transition-duration: 400ms;
     transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.siteBody{
+    position: relative;
 }
