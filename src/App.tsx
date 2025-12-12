@@ -1,10 +1,95 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSliders, faBook, faClock, faLocationDot, faUser} from '@fortawesome/free-solid-svg-icons';
-import TimetableCard from './components/lessonCard';
+import TimetableRow from './components/timetableRow';
+
+import {lessonGenerator, type Lesson} from './types/lesson.ts'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [hours, setHours] = useState([])
+  const [timetableData, setTimetableData] = useState([])
+  const [vMap, setVMap] = useState<(Lesson)[][]>([]);
+  
+  const [groups, setGroups] = useState({
+    // "field" = ""
+  })
+
+  const [colors, setColors] = useState([])
+
+  useEffect(()=>{
+    const loadData = async()=>{
+      try{
+        const baseUrl = "http://planzajecpk.app/api2/";
+        const timetable = "timetable/1?lab=1&klab=1&week=auto"
+        const [hoursRes, timetableRes, colors] = await Promise.all([
+          fetch(`${baseUrl}hours`),
+          fetch(`${baseUrl}${timetable}&merge=true`),
+          fetch(`${baseUrl}colors`)
+        ])
+
+        if (!hoursRes.ok) throw new Error(`Error while loading hours: ${hoursRes.status}, ${hoursRes.statusText}`);
+        if (!timetableRes.ok) throw new Error(`Error while loading timetable: ${timetableRes.status}, ${timetableRes.statusText}`);
+        if (!colors.ok) throw new Error(`Error while loading colors: ${colors.status}, ${colors.statusText}`);
+
+        const [hoursData_, timetableData_, colorsData_] = await Promise.all([
+          hoursRes.json(),
+          timetableRes.json(),
+          colors.json()
+        ])
+
+        setHours(hoursData_);
+        setTimetableData(timetableData_);
+        setColors(colorsData_);
+      }catch (e){
+        console.error(e);
+      }
+    }
+    loadData();
+  },[])
+
+  useEffect(() => {
+      let tab: (Lesson)[][] = []; 
+      
+      let maxLesson = 0;
+      timetableData.forEach((el: Lesson) => {
+        let l = el["hour"] + el["length"] - 1;
+        if (maxLesson < l) maxLesson = l;
+      });
+
+      for (let i = 0; i < maxLesson; i++) {
+        let t: Lesson[] = [];
+        for (let j = 0; j < 5; j++) {
+          t.push(lessonGenerator({id:-1, day:j+1, hour:i+1, length:0}));
+        }
+        tab.push(t);
+      }
+
+      timetableData.forEach((el: Lesson) => {
+        if(tab[el["hour"] - 1]) {
+            tab[el["hour"] - 1][el["day"] - 1] = el;
+            tab[el["hour"] - 1][el["day"] - 1]["color"] = colors[0][el["color"]]["name"];
+            
+            if (el["length"] > 1) {
+              for (let i = 1; i < el["length"]; i++) {
+                if(tab[el["hour"] + i - 1]) {
+                    tab[el["hour"] + i - 1][el["day"] - 1] = lessonGenerator({id:-1, length:-1});
+                }
+              }
+            }
+        }
+      });
+
+      setVMap(tab);
+  }, [timetableData, colors]);
+
+  // logs
+  useEffect(()=>{
+    if(colors!=undefined){
+      // console.log(colors);
+    }
+  },[colors])
+  // console.log(lessons)
+
 
   return (
     <>
@@ -34,68 +119,15 @@ function App() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className='timetable__table__hour'><div>7:30</div><div>8:15</div></td>
-              <TimetableCard 
-              title='Programowanie proceduralne'
-              span={1}
-              start='7:30'
-              end='9:00'
-              nHour='1'
-              hall='C04'
-              type='Wykład'
-              color='primary'
-              />
-              <TimetableCard 
-              title='Wprowadzenie do fizyki'
-              span={2}
-              start='7:30'
-              end='9:00'
-              nHour='1'
-              hall='C04'
-              type='Wykład'
-              color='danger'
-              />
-              <TimetableCard 
-              title='Programowanie proceduralne'
-              span={1}
-              start='7:30'
-              end='8:15'
-              nHour='1'
-              hall='C04'
-              type='Lab. Komp.'
-              group='1'
-              color='success'
-              />
-              <TimetableCard 
-              title='Algebra liniowa i geometria analityczna'
-              span={2}
-              start='8:15'
-              end='9:00'
-              nHour='1'
-              hall='A124'
-              type='Wykład'
-              color='info'
-              />
-            </tr>
-            <tr>
-              <td className='timetable__table__hour'><div>8:15</div><div>9:00</div></td>
-              <td></td>
-              <td></td>
-              <TimetableCard 
-              title='Algebra liniowa i geometria analityczna'
-              span={1}
-              start='8:15'
-              end='9:00'
-              nHour='1'
-              hall='A124'
-              type='Wykład'
-              color='warning'
-              />
-            </tr>
+            {
+              vMap.map((row, index)=>{
+                return <TimetableRow key={index} hour={hours[index]} nRow={index} lessons={row}></TimetableRow>
+              })
+            }
           </tbody>
         </table>
       </div>
+      <div className='modal settings'>a</div>
     </>
   )
 }

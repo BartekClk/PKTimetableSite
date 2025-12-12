@@ -60,22 +60,27 @@ $timetable-click: $gray-300;
 // Timetable card
 $card-variants: (
     "primary":(
-        // "background":rgba($primary,10%),
-        "background": linear-gradient(203deg,#1fadff 0%, #076ce0 100%)
+        "background-color":  #076ce0,
+        "background": linear-gradient(203deg,#5bcbff 0%, #005dc8 100%)
     ),
     "success":(
-        "background":linear-gradient(203deg,rgba(172, 224, 81, 1) 0%, rgba(22, 166, 29, 1) 100%),
+        "background-color":  #16a61d,
+        "background":linear-gradient(203deg,#ace051 0%, #16a61d 100%),
     ),
     "danger":(
-        "background":linear-gradient(203deg,rgba(242, 120, 68, 1) 0%, rgba(166, 46, 22, 1) 100%),
+        "background-color":  #d9310f,
+        "background":linear-gradient(203deg,#f27844 0%, #a62e16 100%),
     ),
     "warning":(
-        "background":linear-gradient(203deg,rgba(242, 204, 68, 1) 0%, rgba(227, 159, 0, 1) 100%),
+        "background-color":  #f1aa04,
+        "background":linear-gradient(203deg,#f2cc44 0%, #e39f00 100%),
     ),
     "info":(
-        "background":linear-gradient(203deg,rgba(226, 67, 250, 1) 0%, rgba(149, 18, 196, 1) 100%),
+        "background-color":  #9512c4,
+        "background":linear-gradient(203deg,#e243fa 0%, #9512c4 100%),
     ),
-    "secondary":(
-        "background":#a4a4a4,
+    "primary-emphasis":(
+        "background-color":  #0ab6d8,
+        "background": linear-gradient(203deg,#1ee2e6 0%, #08a5c4 100%)
     )
     )
