@@ -25,7 +25,7 @@ const TimetableRow: React.FC<Props> = ({hour, nRow, lessons}, ) => {
 
         <td key={`item-${(nRow+1)}${(index+1)}`} rowSpan={lesson.length === 0 ? 1 : lesson.length} className='timetable__card__box'>
             <TimetableCard
-            nHour={1}
+            nHour={hour["id"]}
             empty={lesson.length === 0}
             displayDetails={true}
             data={lesson}
