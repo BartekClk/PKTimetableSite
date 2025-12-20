@@ -1,4 +1,4 @@
-@use '../mixins';
+@use '../mixins' as *;
 
 @keyframes slideDown {
     from {
@@ -35,6 +35,14 @@
     pointer-events: none;
     transition: opacity 0.3s ease;
 
+    @include down('md'){
+        background-color: rgba(0, 0, 0, 0.3);   
+
+        &__body{
+            background-color: none;
+        }
+    }
+
     &.is-open {
         opacity: 1;
         pointer-events: all;
@@ -62,6 +70,14 @@
         background-color: rgba(212, 212, 212, 0.5);
         padding: 5px;
         border-radius: 10px;
+
+        @include down('md'){
+            background-color: rgba($color: #000000, $alpha: 0.0);
+            width: 100%;
+            padding: 10px;
+            top:0px;
+            left: 0;
+        }
 
         > div:first-child{
             border-radius: 10px 10px 0 0;

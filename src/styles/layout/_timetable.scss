@@ -1,13 +1,26 @@
 @use '../_colors.scss' as *;
 @use '../variables/_timetable.scss' as *;
 @use "sass:map";
+@use "../mixins" as *;
 
 // Timetable Card
 @use "../components/_timetableCard.scss";
 
+.mobile-day{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
 .timetable{
     width: 100%;
     padding: 20px;
+
+    @include down('md'){
+        padding: 0px;
+    }
+
     &__table{
         width: inherit;
         table-layout:fixed;

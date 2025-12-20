@@ -8,7 +8,9 @@
 
 // Media queries
 
-// Mixins
+
+// Variables
+@use './variables/_breakpoints.scss';
 
 // Pages
 @use './pages/_home.scss';
@@ -17,3 +19,6 @@
 
 // Reset
 @use './_reset.scss';
+
+// Mixins
+@use './_mixins.scss';
