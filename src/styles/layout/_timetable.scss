@@ -25,6 +25,12 @@
         width: inherit;
         table-layout:fixed;
 
+        &__hour{
+            @include down('md'){
+                font-size: 13px;
+            }
+        }
+
         & thead{
             border-bottom: 1px solid $timetable-border;
         }
@@ -46,6 +52,10 @@
         & tbody{
             & tr{
                 height: 100px;
+
+                @include down('md'){
+                    height: 60px;
+                }
                 & >td{
 
                     &:first-child{

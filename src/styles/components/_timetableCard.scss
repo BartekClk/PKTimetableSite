@@ -1,11 +1,17 @@
 @use '../_colors.scss' as *;
 @use '../variables/_timetable.scss' as *;
+@use '../mixins' as *;
 @use "sass:map";
 
 .timetable__card{
         &__box{
             height: $height-base;
             padding: 5px;
+
+            @include down('md'){
+                height: 0;
+            }
+
         }
         width: 100%;
         border-radius: 10px;

@@ -103,7 +103,6 @@ function App() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Symulacja danych lub realny fetch (tu zostawiam Twój kod)
         const baseUrl = "https://planzajecpk.app/api2/";
         const timetable = `timetable/${settings["field"]}?changes=true&week=${settings["week"]}&lab=${settings["lab"]}&klab=${settings["klab"]}&jang=${settings["jang"]}`
         const [hoursRes, timetableRes, colorsRes, fieldsRes] = await Promise.all([
@@ -190,6 +189,10 @@ function App() {
   // --- LOGIKA SWIPE ---
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
+    // POPRAWKA: Ustawiamy endX na taką samą wartość jak startX przy dotknięciu.
+    // Dzięki temu, jeśli użytkownik tylko kliknie (nie przesunie palca),
+    // dystans wyniesie 0 i dzień się nie zmieni.
+    touchEndX.current = e.targetTouches[0].clientX; 
   }
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -198,14 +201,19 @@ function App() {
 
   const handleTouchEnd = () => {
     if (!isMobile) return;
+    
+    // Obliczamy dystans
     const distance = touchStartX.current - touchEndX.current;
     const minSwipeDistance = 50;
 
-    // Swipe w lewo (następny dzień)
+    // Jeśli dystans jest mniejszy niż 50px (np. zwykłe kliknięcie lub lekkie drgnięcie),
+    // nic nie rób.
+    
+    // Swipe w lewo (następny dzień) -> palec idzie w lewo, wartość X maleje (Start > End)
     if (distance > minSwipeDistance) {
       changeDay(1);
     }
-    // Swipe w prawo (poprzedni dzień)
+    // Swipe w prawo (poprzedni dzień) -> palec idzie w prawo, wartość X rośnie (Start < End)
     if (distance < -minSwipeDistance) {
         changeDay(-1);
     }
