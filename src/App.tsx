@@ -29,6 +29,13 @@ interface UserSettings {
 }
 
 function App() {
+  const getInitialDay = () => {
+    const day = new Date().getDay();
+    if (day === 0) return 0;
+    if (day === 6) return 4;
+    return day - 1;
+  };
+
   const [hours, setHours] = useState([])
   const [timetableData, setTimetableData] = useState([])
   const [vMap, setVMap] = useState<(Lesson)[][]>([]);
@@ -36,12 +43,11 @@ function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [colors, setColors] = useState([])
 
-  // --- NOWE STANY DLA MOBILE ---
   const windowWidth = useWindowSize();
   const isMobile = windowWidth < 800;
-  const [activeDay, setActiveDay] = useState(0); // 0 = Poniedziałek, 4 = Piątek
+
+  const [activeDay, setActiveDay] = useState(getInitialDay());
   
-  // Zmienne do obsługi swipe
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
@@ -155,7 +161,6 @@ function App() {
     timetableData.forEach((el: Lesson) => {
       if (tab[el["hour"] - 1]) {
         tab[el["hour"] - 1][el["day"] - 1] = el;
-        // Zabezpieczenie przed brakiem koloru w tablicy colors
         if (colors && colors[0] && colors[0][el["color"]]) {
             tab[el["hour"] - 1][el["day"] - 1]["color"] = colors[0][el["color"]]["name"];
         }
@@ -186,12 +191,8 @@ function App() {
     setIsSettingsOpen(false);
   }
 
-  // --- LOGIKA SWIPE ---
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
-    // POPRAWKA: Ustawiamy endX na taką samą wartość jak startX przy dotknięciu.
-    // Dzięki temu, jeśli użytkownik tylko kliknie (nie przesunie palca),
-    // dystans wyniesie 0 i dzień się nie zmieni.
     touchEndX.current = e.targetTouches[0].clientX; 
   }
 
@@ -201,19 +202,11 @@ function App() {
 
   const handleTouchEnd = () => {
     if (!isMobile) return;
-    
-    // Obliczamy dystans
     const distance = touchStartX.current - touchEndX.current;
     const minSwipeDistance = 50;
-
-    // Jeśli dystans jest mniejszy niż 50px (np. zwykłe kliknięcie lub lekkie drgnięcie),
-    // nic nie rób.
-    
-    // Swipe w lewo (następny dzień) -> palec idzie w lewo, wartość X maleje (Start > End)
     if (distance > minSwipeDistance) {
       changeDay(1);
     }
-    // Swipe w prawo (poprzedni dzień) -> palec idzie w prawo, wartość X rośnie (Start < End)
     if (distance < -minSwipeDistance) {
         changeDay(-1);
     }
@@ -266,7 +259,6 @@ function App() {
                         </div>
                       </th>
                 ) : (
-                    // Wersja Desktop: Wszystkie dni
                     <>
                         <th>Poniedziałek</th>
                         <th>Wtorek</th>
@@ -280,12 +272,9 @@ function App() {
             <tbody>
               {
                 vMap.map((row, index) => {
-                    // Logika wyboru lekcji dla wiersza
                     let lessonsToRender = row;
 
                     if (isMobile) {
-                        // Jeśli mobile, tworzymy nową tablicę zawierającą TYLKO lekcję z aktywnego dnia
-                        // Dzięki temu TimetableRow wyrenderuje tylko 1 kolumnę danych
                         lessonsToRender = [row[activeDay]];
                     }
 
